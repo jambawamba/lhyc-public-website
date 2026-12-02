@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageHero, SiteShell } from "@/components/site-shell";
-import { links } from "@/lib/site";
+import { links, publicUrl } from "@/lib/site";
 
 export const Route = createFileRoute("/visit")({ component: Visit });
 
@@ -18,7 +18,7 @@ function Visit() {
         kicker="The pavilion"
         title="Northwest shore, just east of the bandshell."
         lede="Lake Harriet Yacht Club Sailing Pavilion, 4135 W Lake Harriet Pkwy, Minneapolis, MN 55409. The lake is a public park. Recreational motorboats are not allowed, which is why the racing is this good."
-        image="/images/visit-pavilion.jpg"
+        image={publicUrl("/images/visit-pavilion.jpg")}
         alt="Aerial view of the Lake Harriet sailing pavilion, dock, and boats"
       />
 

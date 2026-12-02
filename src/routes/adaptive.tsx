@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageHero, SiteShell } from "@/components/site-shell";
-import { links } from "@/lib/site";
+import { links, publicUrl } from "@/lib/site";
 
 export const Route = createFileRoute("/adaptive")({ component: Adaptive });
 
@@ -11,7 +11,7 @@ function Adaptive() {
         kicker="Adaptive sailing"
         title="Freedom on the water."
         lede="Sailors with physical challenges use a growing fleet of club-owned Mini Illusion boats. Ownership is not required."
-        image="/images/adaptive-fleet.jpg"
+        image={publicUrl("/images/adaptive-fleet.jpg")}
         alt="Two LHYC adaptive sailboats with H on the sails on Lake Harriet"
       />
 

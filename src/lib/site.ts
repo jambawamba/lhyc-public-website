@@ -1,6 +1,12 @@
 export const MEMBER_SITE = "https://app.memberday.com/";
 export const CLUB_SITE = "https://lhycsailing.com";
 
+/** Root-absolute in dev, repo-prefixed on GitHub Pages. */
+export function publicUrl(path: string) {
+  const base = import.meta.env.BASE_URL || "/";
+  return `${base}${path.replace(/^\//, "")}`;
+}
+
 export const links = {
   join: `${CLUB_SITE}/membership`,
   webcam: "/webcam",

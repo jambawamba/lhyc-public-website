@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteShell } from "@/components/site-shell";
-import { links } from "@/lib/site";
+import { links, publicUrl } from "@/lib/site";
 
 export const Route = createFileRoute("/")({ component: Home });
 
@@ -32,7 +32,7 @@ function Home() {
     <SiteShell>
       <section className="relative min-h-[36rem] overflow-hidden bg-deep text-foam">
         <img
-          src="/images/home-racing.jpg"
+          src={publicUrl("/images/home-racing.jpg")}
           alt="A fleet of scows racing on Lake Harriet"
           className="absolute inset-0 size-full object-cover"
         />
@@ -104,7 +104,7 @@ function Home() {
 
       <section className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-16 md:grid-cols-2">
         <img
-          src="/images/intro-racing.jpg"
+          src={publicUrl("/images/intro-racing.jpg")}
           alt="Racing with LHYC: MC scows, M scows, and 420s from May to September"
           className="w-full rounded-lg"
         />

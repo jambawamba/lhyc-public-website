@@ -2,6 +2,7 @@ import { createRootRoute, HeadContent, Outlet, Scripts } from "@tanstack/react-r
 import { AuthProvider } from "@/lib/auth/provider";
 import { PreviewHostBridge } from "@/components/preview-host-bridge";
 import appCss from "../styles.css?url";
+import { publicUrl } from "@/lib/site";
 
 const APP_NAME = "Lake Harriet Yacht Club";
 
@@ -19,11 +20,11 @@ export const Route = createRootRoute({
       { name: "theme-color", content: "#122033" },
     ],
     links: [
-      { rel: "icon", type: "image/png", sizes: "32x32", href: "/favicon-32.png" },
-      { rel: "shortcut icon", href: "/favicon.ico" },
+      { rel: "icon", type: "image/png", sizes: "32x32", href: publicUrl("/favicon-32.png") },
+      { rel: "shortcut icon", href: publicUrl("/favicon.ico") },
       { rel: "stylesheet", href: appCss },
-      { rel: "manifest", href: "/__grok/manifest.webmanifest" },
-      { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
+      { rel: "manifest", href: publicUrl("/__grok/manifest.webmanifest") },
+      { rel: "apple-touch-icon", href: publicUrl("/apple-touch-icon.png") },
       {
         rel: "stylesheet",
         href: "https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap",

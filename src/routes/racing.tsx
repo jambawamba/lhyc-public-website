@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageHero, SiteShell } from "@/components/site-shell";
+import { publicUrl } from "@/lib/site";
 
 export const Route = createFileRoute("/racing")({ component: Racing });
 
@@ -16,7 +17,7 @@ function Racing() {
         kicker="Fleets"
         title="Racing with LHYC"
         lede="MC Scows and Melges 15s are privately owned. Youth and Adaptive boats are club-owned — and crew or social membership does not require a boat."
-        image="/images/racing-fleet.jpg"
+        image={publicUrl("/images/racing-fleet.jpg")}
         alt="MC scows rounding an orange mark on Lake Harriet"
       />
 

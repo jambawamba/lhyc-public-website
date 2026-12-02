@@ -1,7 +1,7 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { Menu, X } from "lucide-react";
 import { type ReactNode, useState } from "react";
-import { MEMBER_SITE, links, nav } from "@/lib/site";
+import { MEMBER_SITE, links, nav, publicUrl } from "@/lib/site";
 
 export function SiteShell({ children, bare = false }: { children: ReactNode; bare?: boolean }) {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
@@ -12,7 +12,7 @@ export function SiteShell({ children, bare = false }: { children: ReactNode; bar
       <header className="sticky top-0 z-40 border-b border-line bg-foam/95 backdrop-blur-sm">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3">
           <Link to="/" className="shrink-0" onClick={() => setOpen(false)} aria-label="Lake Harriet Yacht Club">
-            <img src="/images/lhyc-logo.png" alt="LHYC" className="h-10 w-auto" />
+            <img src={publicUrl("/images/lhyc-logo.png")} alt="LHYC" className="h-10 w-auto" />
           </Link>
 
           <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary">

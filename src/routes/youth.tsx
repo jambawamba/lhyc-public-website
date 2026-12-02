@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageHero, SiteShell } from "@/components/site-shell";
-import { links } from "@/lib/site";
+import { links, publicUrl } from "@/lib/site";
 
 export const Route = createFileRoute("/youth")({ component: Youth });
 
@@ -20,7 +20,7 @@ function Youth() {
         kicker="Youth sailing"
         title="Fridays on the lake."
         lede="A safe, social way for kids to explore Lake Harriet, gain confidence, play sailing games, and build skill — without owning a boat."
-        image="/images/youth-fleet.jpg"
+        image={publicUrl("/images/youth-fleet.jpg")}
         alt="Youth sailors in Optimist dinghies on Lake Harriet"
       />
 

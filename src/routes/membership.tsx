@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef } from "react";
 import { PageHero, SiteShell } from "@/components/site-shell";
+import { publicUrl } from "@/lib/site";
 
 export const Route = createFileRoute("/membership")({ component: Membership });
 
@@ -40,7 +41,7 @@ function Membership() {
         kicker="Join"
         title="Base rate, then the sailing you actually do."
         lede="Every household starts at $65. Racing and youth add an activity fee. Adaptive fees are covered by donations. You do not need to own a boat to belong."
-        image="/images/membership-banner.jpg"
+        image={publicUrl("/images/membership-banner.jpg")}
         alt="A Melges 15 with a red spinnaker sailing on Lake Harriet"
         focus="top"
       />
