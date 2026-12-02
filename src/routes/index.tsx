@@ -52,12 +52,12 @@ function Home() {
             >
               The fleets
             </Link>
-            <a
-              href={links.join}
+            <Link
+              to="/membership"
               className="inline-flex min-h-11 items-center rounded-full border border-foam px-5 text-sm font-medium text-foam"
             >
               Join the club
-            </a>
+            </Link>
           </div>
         </div>
       </section>

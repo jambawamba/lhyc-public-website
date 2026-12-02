@@ -1,5 +1,4 @@
 export const MEMBER_SITE = "https://app.memberday.com/";
-export const CLUB_SITE = "https://lhycsailing.com";
 
 /** Root-absolute in dev, repo-prefixed on GitHub Pages. */
 export function publicUrl(path: string) {
@@ -8,7 +7,6 @@ export function publicUrl(path: string) {
 }
 
 export const links = {
-  join: `${CLUB_SITE}/membership`,
   webcam: "/webcam",
   weather: "/weather",
   donate: "/donate",
