@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdaptiveRouteImport } from './routes/adaptive'
 import { Route as CalendarRouteImport } from './routes/calendar'
+import { Route as Calendar2RouteImport } from './routes/calendar-2'
 import { Route as DonateRouteImport } from './routes/donate'
 import { Route as FilesRouteImport } from './routes/files'
 import { Route as MembershipRouteImport } from './routes/membership'
@@ -34,6 +35,11 @@ const AdaptiveRoute = AdaptiveRouteImport.update({
 const CalendarRoute = CalendarRouteImport.update({
   id: '/calendar',
   path: '/calendar',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const Calendar2Route = Calendar2RouteImport.update({
+  id: '/calendar-2',
+  path: '/calendar-2',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DonateRoute = DonateRouteImport.update({
@@ -81,6 +87,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/adaptive': typeof AdaptiveRoute
   '/calendar': typeof CalendarRoute
+  '/calendar-2': typeof Calendar2Route
   '/donate': typeof DonateRoute
   '/files': typeof FilesRoute
   '/membership': typeof MembershipRoute
@@ -94,6 +101,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/adaptive': typeof AdaptiveRoute
   '/calendar': typeof CalendarRoute
+  '/calendar-2': typeof Calendar2Route
   '/donate': typeof DonateRoute
   '/files': typeof FilesRoute
   '/membership': typeof MembershipRoute
@@ -108,6 +116,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/adaptive': typeof AdaptiveRoute
   '/calendar': typeof CalendarRoute
+  '/calendar-2': typeof Calendar2Route
   '/donate': typeof DonateRoute
   '/files': typeof FilesRoute
   '/membership': typeof MembershipRoute
@@ -123,6 +132,7 @@ export interface FileRouteTypes {
     | '/'
     | '/adaptive'
     | '/calendar'
+    | '/calendar-2'
     | '/donate'
     | '/files'
     | '/membership'
@@ -136,6 +146,7 @@ export interface FileRouteTypes {
     | '/'
     | '/adaptive'
     | '/calendar'
+    | '/calendar-2'
     | '/donate'
     | '/files'
     | '/membership'
@@ -149,6 +160,7 @@ export interface FileRouteTypes {
     | '/'
     | '/adaptive'
     | '/calendar'
+    | '/calendar-2'
     | '/donate'
     | '/files'
     | '/membership'
@@ -163,6 +175,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AdaptiveRoute: typeof AdaptiveRoute
   CalendarRoute: typeof CalendarRoute
+  Calendar2Route: typeof Calendar2Route
   DonateRoute: typeof DonateRoute
   FilesRoute: typeof FilesRoute
   MembershipRoute: typeof MembershipRoute
@@ -194,6 +207,13 @@ declare module '@tanstack/react-router' {
       path: '/calendar'
       fullPath: '/calendar'
       preLoaderRoute: typeof CalendarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/calendar-2': {
+      id: '/calendar-2'
+      path: '/calendar-2'
+      fullPath: '/calendar-2'
+      preLoaderRoute: typeof Calendar2RouteImport
       parentRoute: typeof rootRouteImport
     }
     '/donate': {
@@ -259,6 +279,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AdaptiveRoute: AdaptiveRoute,
   CalendarRoute: CalendarRoute,
+  Calendar2Route: Calendar2Route,
   DonateRoute: DonateRoute,
   FilesRoute: FilesRoute,
   MembershipRoute: MembershipRoute,

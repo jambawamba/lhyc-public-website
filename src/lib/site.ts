@@ -19,6 +19,7 @@ export const nav = [
   { to: "/youth", label: "Youth" },
   { to: "/adaptive", label: "Adaptive" },
   { to: "/calendar", label: "Calendar" },
+  { to: "/calendar-2", label: "Calendar 2" },
   { to: "/files", label: "Files" },
   { to: "/membership", label: "Membership" },
   { to: "/donate", label: "Donate" },

@@ -75,6 +75,13 @@
   border: 0;
 }
 
+.widget-stage iframe.calendar-frame {
+  flex: 1 1 auto;
+  width: min(100%, 995px);
+  max-width: 995px;
+  margin-inline: auto;
+}
+
 .font-display {
   font-weight: 600;
 }
