@@ -3,6 +3,7 @@ import { AuthProvider } from "@/lib/auth/provider";
 import { PreviewHostBridge } from "@/components/preview-host-bridge";
 import appCss from "../styles.css?url";
 import { publicUrl } from "@/lib/site";
+import { Analytics } from "@vercel/analytics/react";
 
 const APP_NAME = "Lake Harriet Yacht Club";
 
@@ -41,6 +42,7 @@ export const Route = createRootRoute({
         <AuthProvider>
           <Outlet />
         </AuthProvider>
+        <Analytics />
         <Scripts />
       </body>
     </html>
