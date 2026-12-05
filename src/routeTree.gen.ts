@@ -11,11 +11,14 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdaptiveRouteImport } from './routes/adaptive'
+import { Route as BoardRouteImport } from './routes/board'
 import { Route as CalendarRouteImport } from './routes/calendar'
 import { Route as Calendar2RouteImport } from './routes/calendar-2'
 import { Route as DonateRouteImport } from './routes/donate'
+import { Route as Donate2RouteImport } from './routes/donate-2'
 import { Route as FilesRouteImport } from './routes/files'
 import { Route as MembershipRouteImport } from './routes/membership'
+import { Route as Membership2RouteImport } from './routes/membership-2'
 import { Route as RacingRouteImport } from './routes/racing'
 import { Route as VisitRouteImport } from './routes/visit'
 import { Route as WeatherRouteImport } from './routes/weather'
@@ -30,6 +33,11 @@ const IndexRoute = IndexRouteImport.update({
 const AdaptiveRoute = AdaptiveRouteImport.update({
   id: '/adaptive',
   path: '/adaptive',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BoardRoute = BoardRouteImport.update({
+  id: '/board',
+  path: '/board',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CalendarRoute = CalendarRouteImport.update({
@@ -47,6 +55,11 @@ const DonateRoute = DonateRouteImport.update({
   path: '/donate',
   getParentRoute: () => rootRouteImport,
 } as any)
+const Donate2Route = Donate2RouteImport.update({
+  id: '/donate-2',
+  path: '/donate-2',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const FilesRoute = FilesRouteImport.update({
   id: '/files',
   path: '/files',
@@ -55,6 +68,11 @@ const FilesRoute = FilesRouteImport.update({
 const MembershipRoute = MembershipRouteImport.update({
   id: '/membership',
   path: '/membership',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const Membership2Route = Membership2RouteImport.update({
+  id: '/membership-2',
+  path: '/membership-2',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RacingRoute = RacingRouteImport.update({
@@ -86,11 +104,14 @@ const YouthRoute = YouthRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/adaptive': typeof AdaptiveRoute
+  '/board': typeof BoardRoute
   '/calendar': typeof CalendarRoute
   '/calendar-2': typeof Calendar2Route
   '/donate': typeof DonateRoute
+  '/donate-2': typeof Donate2Route
   '/files': typeof FilesRoute
   '/membership': typeof MembershipRoute
+  '/membership-2': typeof Membership2Route
   '/racing': typeof RacingRoute
   '/visit': typeof VisitRoute
   '/weather': typeof WeatherRoute
@@ -100,11 +121,14 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/adaptive': typeof AdaptiveRoute
+  '/board': typeof BoardRoute
   '/calendar': typeof CalendarRoute
   '/calendar-2': typeof Calendar2Route
   '/donate': typeof DonateRoute
+  '/donate-2': typeof Donate2Route
   '/files': typeof FilesRoute
   '/membership': typeof MembershipRoute
+  '/membership-2': typeof Membership2Route
   '/racing': typeof RacingRoute
   '/visit': typeof VisitRoute
   '/weather': typeof WeatherRoute
@@ -115,11 +139,14 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/adaptive': typeof AdaptiveRoute
+  '/board': typeof BoardRoute
   '/calendar': typeof CalendarRoute
   '/calendar-2': typeof Calendar2Route
   '/donate': typeof DonateRoute
+  '/donate-2': typeof Donate2Route
   '/files': typeof FilesRoute
   '/membership': typeof MembershipRoute
+  '/membership-2': typeof Membership2Route
   '/racing': typeof RacingRoute
   '/visit': typeof VisitRoute
   '/weather': typeof WeatherRoute
@@ -131,11 +158,14 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/adaptive'
+    | '/board'
     | '/calendar'
     | '/calendar-2'
     | '/donate'
+    | '/donate-2'
     | '/files'
     | '/membership'
+    | '/membership-2'
     | '/racing'
     | '/visit'
     | '/weather'
@@ -145,11 +175,14 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/adaptive'
+    | '/board'
     | '/calendar'
     | '/calendar-2'
     | '/donate'
+    | '/donate-2'
     | '/files'
     | '/membership'
+    | '/membership-2'
     | '/racing'
     | '/visit'
     | '/weather'
@@ -159,11 +192,14 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/adaptive'
+    | '/board'
     | '/calendar'
     | '/calendar-2'
     | '/donate'
+    | '/donate-2'
     | '/files'
     | '/membership'
+    | '/membership-2'
     | '/racing'
     | '/visit'
     | '/weather'
@@ -174,11 +210,14 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AdaptiveRoute: typeof AdaptiveRoute
+  BoardRoute: typeof BoardRoute
   CalendarRoute: typeof CalendarRoute
   Calendar2Route: typeof Calendar2Route
   DonateRoute: typeof DonateRoute
+  Donate2Route: typeof Donate2Route
   FilesRoute: typeof FilesRoute
   MembershipRoute: typeof MembershipRoute
+  Membership2Route: typeof Membership2Route
   RacingRoute: typeof RacingRoute
   VisitRoute: typeof VisitRoute
   WeatherRoute: typeof WeatherRoute
@@ -202,6 +241,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdaptiveRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/board': {
+      id: '/board'
+      path: '/board'
+      fullPath: '/board'
+      preLoaderRoute: typeof BoardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/calendar': {
       id: '/calendar'
       path: '/calendar'
@@ -223,6 +269,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DonateRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/donate-2': {
+      id: '/donate-2'
+      path: '/donate-2'
+      fullPath: '/donate-2'
+      preLoaderRoute: typeof Donate2RouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/files': {
       id: '/files'
       path: '/files'
@@ -235,6 +288,13 @@ declare module '@tanstack/react-router' {
       path: '/membership'
       fullPath: '/membership'
       preLoaderRoute: typeof MembershipRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/membership-2': {
+      id: '/membership-2'
+      path: '/membership-2'
+      fullPath: '/membership-2'
+      preLoaderRoute: typeof Membership2RouteImport
       parentRoute: typeof rootRouteImport
     }
     '/racing': {
@@ -278,11 +338,14 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AdaptiveRoute: AdaptiveRoute,
+  BoardRoute: BoardRoute,
   CalendarRoute: CalendarRoute,
   Calendar2Route: Calendar2Route,
   DonateRoute: DonateRoute,
+  Donate2Route: Donate2Route,
   FilesRoute: FilesRoute,
   MembershipRoute: MembershipRoute,
+  Membership2Route: Membership2Route,
   RacingRoute: RacingRoute,
   VisitRoute: VisitRoute,
   WeatherRoute: WeatherRoute,

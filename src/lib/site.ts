@@ -21,8 +21,11 @@ export const nav = [
   { to: "/calendar", label: "Calendar" },
   { to: "/calendar-2", label: "Calendar 2" },
   { to: "/files", label: "Files" },
-  { to: "/membership", label: "Membership" },
+  { to: "/membership-2", label: "Membership 2" },
   { to: "/donate", label: "Donate" },
-  { to: "/webcam", label: "Webcam" },
+  { to: "/donate-2", label: "Donate 2" },
+  { to: "/board", label: "Board Members" },
   { to: "/visit", label: "Visit" },
+  { to: "/membership", label: "Membership" },
+  { to: "/webcam", label: "Webcam" },
 ] as const;

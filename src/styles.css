@@ -75,11 +75,14 @@
   border: 0;
 }
 
-.widget-stage iframe.calendar-frame {
-  flex: 1 1 auto;
+.widget-stage iframe.wa-frame {
+  flex: 0 0 auto;
   width: min(100%, 995px);
   max-width: 995px;
   margin-inline: auto;
+  min-height: 0;
+  border: 1px solid var(--color-line);
+  background: #fff;
 }
 
 .font-display {
